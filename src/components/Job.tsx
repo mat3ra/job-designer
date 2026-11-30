@@ -14,6 +14,7 @@ import Box from "@mui/material/Box";
 import React, { memo, useCallback, useEffect, useMemo, useReducer, useRef, useState } from "react";
 import { ErrorBoundary } from "react-error-boundary";
 
+import { areJobPropsEqual } from "../areJobPropsEqual";
 import { getInjectedDeps } from "../setDependencies";
 import { shouldPersistJobOnUpdate } from "../shouldPersistJobOnUpdate";
 import ComputeTab from "./ComputeTab";
@@ -762,27 +763,4 @@ function Job(props: JobProps) {
     );
 }
 
-/**
- * Ports the one deliberate optimization from the removed `StatePropsCompareOnUpdateForJobMIxin`:
- * a job in a final status is immutable, so prop churn (e.g. `renderGeneration` bumps) should not
- * re-render it. The mixin's other half — a deep `JSON.stringify` comparison of all props and
- * state — is dropped: it stringified the entire job on every update, and its intended `toJSON`
- * replacer never actually applied (it was passed as `.map`'s `thisArg`, not to `JSON.stringify`).
- *
- * State changes still re-render normally; `memo` only gates prop changes.
- */
-function arePropsEqual(prev: JobProps, next: JobProps) {
-    return Boolean(
-        next.job &&
-            prev.job &&
-            next.job.isInFinalStatus &&
-            next.job.status === prev.job.status &&
-            // reload JobDesigner on index change when job.isInFinalStatus=1
-            next.index === prev.index &&
-            next.isLoading === prev.isLoading &&
-            // the output of a unit is loaded after the job, once its modal opens
-            next.unitOutput === prev.unitOutput,
-    );
-}
-
-export default memo(Job, arePropsEqual);
+export default memo(Job, areJobPropsEqual);
