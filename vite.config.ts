@@ -4,9 +4,8 @@ import { defineConfig } from "vite";
 import { nodePolyfills } from "vite-plugin-node-polyfills";
 
 export default defineConfig({
-    // Matches the repo name so assets resolve under the GitHub Pages
-    // subpath (mat3ra.github.io/job-designer/). Harmless for `npm run dev`.
-    base: "/job-designer/",
+    // GitHub Pages serves under /job-designer/; Netlify serves at domain root (NETLIFY=true).
+    base: process.env.NETLIFY === "true" ? "/" : "/job-designer/",
     server: {
         port: 3003,
         fs: {
