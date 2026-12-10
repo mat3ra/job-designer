@@ -4,7 +4,7 @@ export { default as JobLocalReduxContainer } from "./containers/JobLocalReduxCon
 // standalone so it can be unit-tested without mounting a component.
 export { default as useJobDesignerState } from "./state/hook";
 export { initialJobDesignerState } from "./state/initialState";
-export type { JobDesignerState } from "./state/types";
+export type { JobDesignerState, JobStateUpdate } from "./state/types";
 export { syncSubworkflowSchemaOnWorkflow } from "./syncSubworkflowSchemaOnWorkflow";
 export { shouldPersistJobOnUpdate } from "./shouldPersistJobOnUpdate";
 export {

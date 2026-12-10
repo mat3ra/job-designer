@@ -24,3 +24,10 @@ export interface JobDesignerState {
     /** Bumped to force a re-render: `job` is mutated in place, so its identity never changes. */
     renderGeneration: number;
 }
+
+/** What `onJobStateUpdated` reports: the designer's input, as a save would send it. */
+export interface JobStateUpdate {
+    job: Job;
+    materials: OrderedMaterial[];
+    materialsSet?: EntityReference;
+}
