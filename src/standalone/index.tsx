@@ -22,8 +22,8 @@ import Stack from "@mui/material/Stack";
 import { createTheme, ThemeProvider } from "@mui/material/styles";
 import Tooltip from "@mui/material/Tooltip";
 import Typography from "@mui/material/Typography";
-import React, { useMemo, useRef, useState } from "react";
-import ReactDOM from "react-dom";
+import React, { StrictMode, useMemo, useRef, useState } from "react";
+import { createRoot } from "react-dom/client";
 
 import JobLocalReduxContainer from "../containers/JobLocalReduxContainer";
 import { JobDesignerProvider } from "../JobDesignerContext";
@@ -295,12 +295,11 @@ function App() {
 
 const rootElement = document.getElementById("root");
 if (!rootElement) throw new Error("Root element not found");
-ReactDOM.render(
-    <React.StrictMode>
+createRoot(rootElement).render(
+    <StrictMode>
         <ThemeProvider theme={demoTheme}>
             <CssBaseline />
             <App />
         </ThemeProvider>
-    </React.StrictMode>,
-    rootElement,
+    </StrictMode>,
 );

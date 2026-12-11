@@ -2,7 +2,7 @@
 import Dialog from "@mat3ra/cove/dist/mui/components/dialog/Dialog";
 import Link from "@mui/material/Link";
 import MenuItem from "@mui/material/MenuItem";
-import Select from "@mui/material/Select";
+import Select, { type SelectChangeEvent } from "@mui/material/Select";
 import { useTheme } from "@mui/material/styles";
 import Typography from "@mui/material/Typography";
 import React, { useCallback, useEffect, useMemo } from "react";
@@ -37,7 +37,7 @@ function SelectProjectModal({
         projects[0]?.entity?.id || null,
     );
 
-    const handleChange = useCallback((event) => {
+    const handleChange = useCallback((event: SelectChangeEvent<string>) => {
         setSelectedProjectId(event.target.value);
     }, []);
 
