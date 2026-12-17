@@ -25,7 +25,7 @@ export interface ComputeTabProps {
     clusters: any[];
 }
 
-const dollars = (value: number) => value.toFixed(value < 10 ? 2 : 0);
+const dollars = (value: number) => value.toFixed(2);
 
 function JobEstimate({ job, compute }: Pick<ComputeTabProps, "job" | "compute">) {
     const [result, setResult] = useState<any>();
