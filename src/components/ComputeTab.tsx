@@ -25,7 +25,7 @@ export interface ComputeTabProps {
     clusters: any[];
 }
 
-const dollars = (value: number) => value.toFixed(2);
+const dollars = (value: number) => (value > 0 && value < 0.01 ? "< $0.01" : `$${value.toFixed(2)}`);
 
 function JobEstimate({ job, compute }: Pick<ComputeTabProps, "job" | "compute">) {
     const [result, setResult] = useState<any>();
@@ -46,8 +46,8 @@ function JobEstimate({ job, compute }: Pick<ComputeTabProps, "job" | "compute">)
     const { estimate, price } = result;
     let figure = `no rate for queue ${price.queue}`;
     if (price.ratePerCoreHour !== null) {
-        const most = `at most $${dollars(estimate.most)}`;
-        figure = estimate.typical === null ? most : `~$${dollars(estimate.typical)} (${most})`;
+        const most = `at most ${dollars(estimate.most)}`;
+        figure = estimate.typical === null ? most : `~${dollars(estimate.typical)} (${most})`;
     }
     return (
         <Typography variant="body2">
