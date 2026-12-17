@@ -27,6 +27,7 @@ export interface JobDesignerAsyncDeps {
     redirectAfterSave: (params: { project: any; inSet: any }) => void;
     submitJobAPI: (params: { ids: string[] }) => Promise<any>;
     terminateJobAPI: (params: { ids: string[] }) => Promise<any>;
+    estimateJob: (params: { job: any }) => Promise<any>;
 }
 
 export const asyncDeps: JobDesignerAsyncDeps = {
@@ -36,6 +37,7 @@ export const asyncDeps: JobDesignerAsyncDeps = {
     redirectAfterSave: () => {},
     submitJobAPI: async () => {},
     terminateJobAPI: async () => {},
+    estimateJob: async () => {},
 };
 
 /**
@@ -51,4 +53,5 @@ export function setAsyncDeps(deps: Record<string, any>) {
     if (deps.redirectAfterSave) asyncDeps.redirectAfterSave = deps.redirectAfterSave;
     if (deps.submitJob) asyncDeps.submitJobAPI = deps.submitJob;
     if (deps.terminateJob) asyncDeps.terminateJobAPI = deps.terminateJob;
+    if (deps.estimateJob) asyncDeps.estimateJob = deps.estimateJob;
 }
