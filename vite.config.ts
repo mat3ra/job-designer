@@ -33,7 +33,6 @@ export default defineConfig({
             "@emotion/styled",
             "@mui/material",
             "@mui/system",
-            "@mui/lab",
             "@mui/icons-material",
         ],
         alias: [
@@ -126,7 +125,6 @@ export default defineConfig({
             "d3-hierarchy",
             "@mui/material",
             "@mui/system",
-            "@mui/lab",
             "@mui/icons-material",
             "@rjsf/mui",
             "@rjsf/utils",
