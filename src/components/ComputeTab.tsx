@@ -30,17 +30,29 @@ const dollars = (value: number) => value.toFixed(value < 10 ? 2 : 0);
 function JobEstimate({ job, compute }: Pick<ComputeTabProps, "job" | "compute">) {
     const [result, setResult] = useState<any>();
     useEffect(() => {
-        asyncDeps.estimateJob({ job: job.toJSON() }).then(setResult);
+        let isStale = false;
+        asyncDeps
+            .estimateJob({ job: job.toJSON() })
+            .catch(() => undefined)
+            .then((response) => {
+                if (!isStale) setResult(response);
+            });
+        return () => {
+            isStale = true;
+        };
+        // `job` is a new object on every edit; only these compute fields change the price.
     }, [compute.cluster?.fqdn, compute.queue, compute.ppn, compute.nodes, compute.timeLimit]);
     if (!result) return null;
     const { estimate, price } = result;
-    const most = `at most $${dollars(estimate.most)}`;
-    const figure = estimate.typical === null ? most : `~$${dollars(estimate.typical)} (${most})`;
+    let figure = `no rate for queue ${price.queue}`;
+    if (price.ratePerCoreHour !== null) {
+        const most = `at most $${dollars(estimate.most)}`;
+        figure = estimate.typical === null ? most : `~$${dollars(estimate.typical)} (${most})`;
+    }
     return (
         <Tooltip title={estimate.note}>
             <Typography variant="body2">
-                {estimate.label}:{" "}
-                {price.ratePerCoreHour === null ? `no rate for queue ${price.queue}` : figure}
+                {estimate.label}: {figure}
             </Typography>
         </Tooltip>
     );
