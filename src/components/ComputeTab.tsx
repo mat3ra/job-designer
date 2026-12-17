@@ -1,5 +1,5 @@
+import InfoPopover from "@mat3ra/cove/dist/mui/components/popover/info-popover";
 import { Compute } from "@mat3ra/ive";
-import Tooltip from "@mui/material/Tooltip";
 import Typography from "@mui/material/Typography";
 import setClass from "classnames";
 import React, { useEffect, useState } from "react";
@@ -50,11 +50,12 @@ function JobEstimate({ job, compute }: Pick<ComputeTabProps, "job" | "compute">)
         figure = estimate.typical === null ? most : `~$${dollars(estimate.typical)} (${most})`;
     }
     return (
-        <Tooltip title={estimate.note}>
-            <Typography variant="body2">
-                {estimate.label}: {figure}
-            </Typography>
-        </Tooltip>
+        <Typography variant="body2">
+            {estimate.label}: {figure}
+            <InfoPopover iconSize="small">
+                <span style={{ whiteSpace: "pre-wrap" }}>{estimate.note}</span>
+            </InfoPopover>
+        </Typography>
     );
 }
 
