@@ -4,7 +4,7 @@ import Typography from "@mui/material/Typography";
 import setClass from "classnames";
 import React, { useEffect, useState } from "react";
 
-import { asyncDeps, JobsEstimateResultData } from "../state/asyncDeps";
+import { asyncDeps } from "../state/asyncDeps";
 
 export interface ComputeTabProps {
     className?: string;
@@ -27,19 +27,15 @@ export interface ComputeTabProps {
 
 const dollars = (value: number) => value.toFixed(value < 10 ? 2 : 0);
 
-const estimateInputs = ({ cluster, queue, ppn, nodes, timeLimit }: any) =>
-    [cluster?.fqdn, queue, ppn, nodes, timeLimit].join();
-
 function JobEstimate({ job, compute }: Pick<ComputeTabProps, "job" | "compute">) {
-    const [result, setResult] = useState<JobsEstimateResultData>();
-    const inputs = estimateInputs(compute);
+    const [result, setResult] = useState<any>();
     useEffect(() => {
         asyncDeps.estimateJob({ job: job.toJSON() }).then(setResult);
-        // eslint-disable-next-line react-hooks/exhaustive-deps
-    }, [inputs]);
+    }, [compute.cluster?.fqdn, compute.queue, compute.ppn, compute.nodes, compute.timeLimit]);
     if (!result) return null;
     const { estimate, price } = result;
-    const figure = `~$${dollars(estimate.typical)} (at most $${dollars(estimate.most)})`;
+    const most = `at most $${dollars(estimate.most)}`;
+    const figure = estimate.typical === null ? most : `~$${dollars(estimate.typical)} (${most})`;
     return (
         <Tooltip title={estimate.note}>
             <Typography variant="body2">

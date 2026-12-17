@@ -1,11 +1,5 @@
 import type { EntityReference } from "@mat3ra/jode";
 
-/** webapp-core's `JobsEstimateResultData`, the part the compute tab reads. */
-export interface JobsEstimateResultData {
-    estimate: { label: string; typical: number; most: number; note: string };
-    price: { queue: string; ratePerCoreHour: number | null };
-}
-
 /**
  * Mutable dependency slots for job-designer's async job operations (save / submit / terminate).
  *
@@ -33,7 +27,7 @@ export interface JobDesignerAsyncDeps {
     redirectAfterSave: (params: { project: any; inSet: any }) => void;
     submitJobAPI: (params: { ids: string[] }) => Promise<any>;
     terminateJobAPI: (params: { ids: string[] }) => Promise<any>;
-    estimateJob: (params: { job: any }) => Promise<JobsEstimateResultData | undefined>;
+    estimateJob: (params: { job: any }) => Promise<any>;
 }
 
 export const asyncDeps: JobDesignerAsyncDeps = {
@@ -43,7 +37,7 @@ export const asyncDeps: JobDesignerAsyncDeps = {
     redirectAfterSave: () => {},
     submitJobAPI: async () => {},
     terminateJobAPI: async () => {},
-    estimateJob: async () => undefined,
+    estimateJob: async () => {},
 };
 
 /**
