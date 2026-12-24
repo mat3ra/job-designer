@@ -22,8 +22,8 @@ import Stack from "@mui/material/Stack";
 import { createTheme, ThemeProvider } from "@mui/material/styles";
 import Tooltip from "@mui/material/Tooltip";
 import Typography from "@mui/material/Typography";
-import React, { useMemo, useRef, useState } from "react";
-import ReactDOM from "react-dom";
+import React, { StrictMode, useMemo, useRef, useState } from "react";
+import { createRoot } from "react-dom/client";
 
 import JobLocalReduxContainer from "../containers/JobLocalReduxContainer";
 import { JobDesignerProvider } from "../JobDesignerContext";
@@ -148,7 +148,11 @@ function App() {
 
     if (!wodeWorkflow || !selectedMaterial || !job) {
         return (
-            <Box p={4}>
+            <Box
+                sx={{
+                    p: 4,
+                }}
+            >
                 <Typography>Loading...</Typography>
             </Box>
         );
@@ -168,9 +172,22 @@ function App() {
                     borderColor: "divider",
                 }}
             >
-                <Stack direction="row" spacing={2} alignItems="center" flexWrap="wrap">
+                <Stack
+                    direction="row"
+                    spacing={2}
+                    sx={{
+                        alignItems: "center",
+                        flexWrap: "wrap",
+                    }}
+                >
                     {/* Workflow selector */}
-                    <Stack direction="row" spacing={1} alignItems="center">
+                    <Stack
+                        direction="row"
+                        spacing={1}
+                        sx={{
+                            alignItems: "center",
+                        }}
+                    >
                         <WorkIcon fontSize="small" sx={{ color: "primary.main", flexShrink: 0 }} />
                         <FormControl size="small" sx={{ minWidth: 280 }}>
                             <InputLabel id="workflow-select-label">Workflow</InputLabel>
@@ -190,7 +207,13 @@ function App() {
                     </Stack>
 
                     {/* Material selector */}
-                    <Stack direction="row" spacing={1} alignItems="center">
+                    <Stack
+                        direction="row"
+                        spacing={1}
+                        sx={{
+                            alignItems: "center",
+                        }}
+                    >
                         <ScienceIcon
                             fontSize="small"
                             sx={{ color: "secondary.main", flexShrink: 0 }}
@@ -295,12 +318,11 @@ function App() {
 
 const rootElement = document.getElementById("root");
 if (!rootElement) throw new Error("Root element not found");
-ReactDOM.render(
-    <React.StrictMode>
+createRoot(rootElement).render(
+    <StrictMode>
         <ThemeProvider theme={demoTheme}>
             <CssBaseline />
             <App />
         </ThemeProvider>
-    </React.StrictMode>,
-    rootElement,
+    </StrictMode>,
 );
