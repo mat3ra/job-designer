@@ -5,13 +5,14 @@ import type { ResultsProps } from "@mat3ra/jove";
 import type { MetaPropertyHolder } from "@mat3ra/prode";
 import type { OrderedMaterial } from "@mat3ra/wode";
 import type { WorkflowDesignerDialogs, WorkflowProps } from "@mat3ra/workflow-designer";
-import React, { memo, useCallback, useEffect, useMemo } from "react";
+import React, { memo, useCallback, useEffect, useMemo, useRef } from "react";
 import { flushSync } from "react-dom";
 
 import JobComponent from "../components/Job";
 import { JobStatus } from "../exports";
 import { useJobDesignerDeps } from "../JobDesignerContext";
 import useJobDesignerState from "../state/hook";
+import type { JobStateUpdate } from "../state/types";
 import { type JobPropertyRow, getUnitEndpointsByFlowchartId } from "./utils/unitEndpoints";
 
 interface JobDesignerUser {
@@ -78,6 +79,12 @@ interface JobStoreLocalReduxContainerProps {
     onMaterialAdd?: (materials: OrderedMaterial[], accounts?: any[]) => void;
     onMaterialRemove?: (indices: number[]) => void;
     onDestroy?: () => void;
+    /**
+     * Called with the job, its materials and set after each change, and on mount. It may repeat an
+     * unchanged state (a re-render), and the job is mutated in place: compare by value, do not keep
+     * the instance.
+     */
+    onJobStateUpdated?: (state: JobStateUpdate) => void;
     /** Opens the webapp-owned "select parent job" modal; the webapp handles the rest of that flow. */
     openSelectParentJobDialog: () => void;
     /** The parent job resolved by the webapp after a selection in that modal. */
@@ -146,6 +153,7 @@ function JobLocalReduxContainer({
     onMaterialAdd,
     onMaterialRemove,
     onDestroy,
+    onJobStateUpdated,
     openSelectParentJobDialog,
     selectedParentJob,
     selectedParentJobMaterials,
@@ -185,6 +193,21 @@ function JobLocalReduxContainer({
         terminateJob,
     } = useJobDesignerState({ job, jobMaterials, metaProperties });
     const { getRouteQueryTab } = useJobDesignerDeps();
+
+    // A ref, so a host passing a new function each render does not report an unchanged state.
+    const onJobStateUpdatedRef = useRef(onJobStateUpdated);
+    useEffect(() => {
+        onJobStateUpdatedRef.current = onJobStateUpdated;
+    }, [onJobStateUpdated]);
+
+    // `renderGeneration` is bumped on every change to the job, which keeps its identity.
+    useEffect(() => {
+        onJobStateUpdatedRef.current?.({
+            job: stateJob,
+            materials: stateMaterials,
+            materialsSet: stateMaterialsSet,
+        });
+    }, [stateJob, stateMaterials, stateMaterialsSet, renderGeneration]);
 
     // NOTE: a `syncWorkflowWithJob` callback used to live here and be passed down as
     // `onWorkflowUpdate`. It was unreachable: `Job` defined its own `onWorkflowUpdate` method and
