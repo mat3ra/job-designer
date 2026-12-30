@@ -2,7 +2,8 @@ import "./preloads";
 
 import { Job } from "@mat3ra/jode";
 import { Material } from "@mat3ra/made";
-import { MaterialStandata, WorkflowStandata } from "@mat3ra/standata";
+import { MaterialStandata } from "@mat3ra/standata";
+import { WorkflowStandata } from "@mat3ra/standata/dist/js/workflow";
 import { ThreeDEditor } from "@mat3ra/wave.js";
 import { type OrderedMaterial, Workflow as WodeWorkflow } from "@mat3ra/wode";
 import WorkIcon from "@mui/icons-material/AccountTree";
